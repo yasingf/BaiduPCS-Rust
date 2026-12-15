@@ -1,0 +1,10 @@
+[package]
+name = "cirroport-baidu"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+cirroport-core.workspace = true
+cirroport-server = { path = "../../backend" }

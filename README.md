@@ -1,35 +1,17 @@
-﻿# BaiduPCS-Rust
+﻿# CirroPort
 
-<div align="center">
+用于管理多个网盘的独立客户端。目前接入百度网盘，基于 [BaiduPCS-Rust](https://github.com/komorebiCarry/BaiduPCS-Rust) 开发。
 
-![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
-![Rust](https://img.shields.io/badge/Rust-1.87-orange.svg)
-![Vue](https://img.shields.io/badge/Vue-3.3+-green.svg)
-![Docker](https://img.shields.io/badge/Docker-ready-blue.svg)
+| 入口 | 当前状态 | 启动方式 |
+| --- | --- | --- |
+| 原生桌面端 | Rust + Slint 开发版。已有窗口、目录浏览模型和百度适配器，登录与正式界面待接入 | 在仓库根目录执行 `cargo run --locked -p cirroport` |
+| Web 版 | 保留原有 Vue 3 页面、Rust 服务及传输功能 | [本地构建](#手动安装) 或 [Docker 部署](#docker-部署-web-版) |
 
-🚀 基于 Rust + Vue 3 的高性能百度网盘客户端 | High-performance Baidu Netdisk client built with Rust and Vue 3
+桌面端面向 Windows、macOS 和 Linux。开发窗口启动时保持未连接状态，不读取 Web 会话，也不会启动本地 HTTP 服务。构建依赖、模块边界和界面接入说明见 [桌面端开发指南](docs/desktop.md)。
 
-[功能特性](#-功能特性) • [快速开始](#-快速开始) • [技术栈](#️-技术栈) • [项目结构](#-项目结构) • [最新版本](#-最新版本) • [贡献](#-贡献)
+[Web 版功能](#-功能特性) · [快速开始](#-快速开始) · [许可证](#-许可证) · [上游与修改说明](NOTICE)
 
-</div>
-
----
-
-## 📖 简介
-
-BaiduPCS-Rust 是一个使用 Rust 和 Vue 3 构建的现代化百度网盘第三方客户端，提供简洁的 Web 界面和高效的上传/下载功能。
-
-## ⭐ 支持项目发展
-
-如果这个项目对你有帮助，请点一个 **Star** 支持！
-
-<div align="left">
-
-[![Star](https://img.shields.io/github/stars/komorebiCarry/BaiduPCS-Rust?style=social)](https://github.com/komorebiCarry/BaiduPCS-Rust/stargazers)
-
-</div>
-
-> 你的 Star 会让我更有动力持续更新 🚀
+> 下文的功能、截图和历史版本记录适用于 Web 版。桌面端有独立的版本号和开发进度。
 
 ### 🎯 项目初衷
 
@@ -216,8 +198,8 @@ BaiduPCS-Rust 是一个使用 Rust 和 Vue 3 构建的现代化百度网盘第�
 - ✅ 跨平台支持（Windows、Linux、macOS）
 
 **下载：**
-- 推荐从 [`decrypt-cli-v0.1.0` 专用发布页](https://github.com/komorebiCarry/BaiduPCS-Rust/releases/tag/decrypt-cli-v0.1.0) 直接下载对应平台的 `decrypt-cli` 可执行文件
-- 也可以在项目的 [Releases 页面](https://github.com/komorebiCarry/BaiduPCS-Rust/releases) 中查看全部版本
+- 可从上游 [`decrypt-cli-v0.1.0` 专用发布页](https://github.com/komorebiCarry/BaiduPCS-Rust/releases/tag/decrypt-cli-v0.1.0) 直接下载对应平台的 `decrypt-cli` 可执行文件
+- 也可以在上游 [Releases 页面](https://github.com/komorebiCarry/BaiduPCS-Rust/releases) 中查看全部版本
 
 <details>
 <summary>📖 <b>decrypt-cli 使用说明</b>（点击展开）</summary>
@@ -877,63 +859,17 @@ decrypt-cli decrypt --key-file encryption.json --in file.dat --out file.txt --ke
 
 </details>
 
-### 使用 Docker（推荐）
+### Docker 部署 Web 版
 
-#### 方式一：使用预构建镜像（最简单）
-
-**使用 docker run（推荐）**：
+在仓库根目录构建并启动本地镜像。
 
 ```bash
-# 1. 创建必要的目录
-mkdir -p baidupcs-rust/{config,downloads,data,logs,wal}
-cd baidupcs-rust
-
-# 2. 运行容器（使用预构建镜像）
-docker run -d \
-  --name baidu-netdisk-rust \
-  -p 18888:18888 \
-  -v $(pwd)/config:/app/config \
-  -v $(pwd)/downloads:/app/downloads \
-  -v $(pwd)/data:/app/data \
-  -v $(pwd)/logs:/app/logs \
-  -v $(pwd)/wal:/app/wal \
-  --restart unless-stopped \
-  komorebicarry/baidupcs-rust:latest
-
-# 3. 访问应用
-open http://localhost:18888
+docker compose up -d --build
 ```
 
-**使用 docker-compose**：
+浏览器打开 `http://localhost:18888`。已有镜像可用 `docker compose -f docker-compose.image.yml up -d`。默认镜像为 `cirroport-server:latest`，可用环境变量 `CIRROPORT_IMAGE` 指向自己的镜像。
 
-```bash
-# 1. 创建必要的目录
-mkdir -p baidupcs-rust/{config,downloads,data,logs,wal}
-cd baidupcs-rust
-
-# 2. 下载 docker-compose 配置文件
-# 从项目仓库下载 docker-compose.image.yml 文件
-
-# 3. 启动服务（使用预构建镜像）
-docker-compose -f docker-compose.image.yml up -d
-
-# 4. 访问应用
-open http://localhost:18888
-```
-
-#### 方式二：从源码构建
-
-```bash
-# 1. 克隆项目
-git clone https://github.com/komorebiCarry/BaiduPCS-Rust.git
-cd BaiduPCS-Rust
-
-# 2. 构建并启动服务
-docker-compose up -d
-
-# 3. 访问应用
-open http://localhost:18888
-```
+升级旧部署时，先停止原服务，检查配置、数据和下载目录的挂载路径。新版容器名为 `cirroport-server`，沿用原数据格式。不要让两个实例同时写入同一套数据。
 
 <details>
 <summary><b>📋 Docker 详细说明</b>（点击展开）</summary>
@@ -955,61 +891,19 @@ open http://localhost:18888
 - ⚠️ **重要提示**：如果启用了客户端侧加密功能，请务必备份以下文件：
     - `config/encryption.json`：加密密钥，**丢失后将无法解密已加密的文件**！
     - `config/baidu-pcs.db`：包含加密文件映射表，用于解密时查找原始文件名
-- 预构建镜像自动发布在以下位置：
-    - [GitHub Container Registry](https://github.com/komorebiCarry/BaiduPCS-Rust/pkgs/container/baidupcs-rust) - `ghcr.io/komorebicarry/baidupcs-rust:latest`（推荐，无需额外注册）
-    - [Docker Hub](https://hub.docker.com/r/komorebicarry/baidupcs-rust) - `komorebicarry/baidupcs-rust:latest`（可选，需要配置 secrets）
-- 当创建 Git 标签（如 `v1.0.0`）时，GitHub Actions 会自动构建并推送 Docker 镜像
-- **Linux 用户推荐使用 Docker Hub 镜像**（更通用，无需登录）：`komorebicarry/baidupcs-rust:latest`
-- **如果镜像拉取较慢**，也可以从 [GitHub Releases](https://github.com/komorebiCarry/BaiduPCS-Rust/releases) 页面直接下载 Docker 镜像文件（`BaiduPCS-Rust-{版本号}-docker.tar.gz`），然后使用以下命令加载：
-  ```bash
-  # 下载镜像文件后，加载镜像
-  docker load < BaiduPCS-Rust-v1.7.0-docker.tar.gz
-  
-  # 加载后可以使用镜像运行容器
-  docker run -d \
-    --name baidu-netdisk-rust \
-    -p 18888:18888 \
-    -v $(pwd)/config:/app/config \
-    -v $(pwd)/downloads:/app/downloads \
-    -v $(pwd)/data:/app/data \
-    -v $(pwd)/logs:/app/logs \
-    -v $(pwd)/wal:/app/wal \
-    --restart unless-stopped \
-    baidupcs-rust:v1.7.0
-  ```
+- 如需在自己的仓库发布 Docker Hub 镜像，配置仓库变量 `CIRROPORT_DOCKER_IMAGE`（例如 `your-account/cirroport-server`）和凭据 `DOCKER_USERNAME`、`DOCKER_PASSWORD`。未配置镜像名时跳过发布。
 
 </details>
 
-### macOS 使用预编译包
+### Web 版预编译包
 
-从 [Releases](https://github.com/komorebiCarry/BaiduPCS-Rust/releases) 下载对应架构的压缩包（Apple Silicon 选 `macos-arm64`，Intel 选 `macos-x86_64`）：
-
-```bash
-# 1. 解压（以 v2.4.2 为例）
-unzip BaiduPCS-Rust-v2.4.2-macos-arm64.zip
-cd BaiduPCS-Rust-v2.4.2-macos-arm64
-
-# 2. 解除 Gatekeeper 隔离标记（必需）
-xattr -dr com.apple.quarantine .
-
-# 3. 启动（必须在解压目录内运行）
-./baidu-netdisk-rust
-```
-
-然后浏览器访问 http://localhost:18888
-
-> ⚠️ **两个注意点**
-> - 预编译二进制未做 Apple 签名与公证，**跳过第 2 步会报「已损坏，无法打开」**。若仍被拦截，可在「系统设置 → 隐私与安全性」中点击「仍要打开」。
-> - 程序按**当前工作目录**读取 `config/app.toml`，因此必须 `cd` 进解压目录后再启动，不要把二进制单独拷到 `/usr/local/bin` 等位置。
-
-macOS 同样可以使用上面的 Docker 方式部署，配置与数据目录持久化更方便。
-
+Web 版打包任务生成 `CirroPort-Web-<版本>-<平台>` 压缩包。解压后，进入包含 `frontend` 和 `config` 的目录，再启动 `cirroport-server`（Windows 为 `cirroport-server.exe`）。程序按当前工作目录查找配置和静态资源。访问 `http://localhost:18888` 使用 Web 界面。
 
 ### 手动安装
 
 #### 前提条件
 
-- Rust 1.87（项目通过 `rust-toolchain.toml` 固定为 1.87.0，本地 / Docker / CI 保持一致）
+- Rust 1.87 或更高版本（Web 版）
 - Node.js 18+
 - npm 或 pnpm
 
@@ -1037,32 +931,17 @@ npm run dev
 
 ## 📝 平台支持说明
 
-### 测试平台
+桌面端以 Windows 为首个验证平台。仓库的桌面端工作流针对 Windows、Linux 和 macOS 编译并运行离线测试。各平台的原生窗口材质和安装包仍在规划中。
 
-本项目主要在以下平台进行测试：
-
-- ✅ **Windows** - 主要开发和测试平台
-- ✅ **Docker** - 容器化部署，支持跨平台运行
-
-### 其他平台
-
-虽然项目理论上支持 Linux、macOS 等其他平台，但**目前不会进行主动测试**。如果您在其他平台使用遇到问题，欢迎提交 Issue。
-
-### 多平台打包
-
-项目使用 **GitHub Actions** 进行自动化多平台构建和打包，支持：
-
-- Windows (x86_64)
-- Linux (x86_64, ARM64)
-- macOS (x86_64, ARM64)
-
-预编译的二进制文件可在 [Releases](https://github.com/komorebiCarry/BaiduPCS-Rust/releases) 页面下载。
-
----
+Web 版的多平台打包任务独立运行，目标为 Windows x86_64、Linux x86_64 / ARM64 和 macOS x86_64 / ARM64。
 
 ## 🛠️ 技术栈
 
-### 后端
+### 原生桌面端
+
+Rust、Slint、Winit、软件渲染器和 Tokio。详见[桌面端开发指南](docs/desktop.md)。
+
+### Web 后端
 
 - **语言**: Rust 1.87
 - **框架**: Axum 0.7（Web 框架）
@@ -1093,7 +972,11 @@ npm run dev
 <summary><b>📁 项目结构</b>（点击展开）</summary>
 
 ```
-BaiduPCS-Rust/
+CirroPort/
+├── Cargo.toml              # 桌面端 Rust 工作区
+├── desktop/                # 原生窗口、Slint 数据绑定
+├── crates/core/            # 目录模型、网盘接口、异步请求状态
+├── crates/baidu/           # 复用现有百度网盘客户端
 ├── backend/                # Rust 后端
 │   ├── src/
 │   │   ├── auth/          # 认证模块
@@ -1276,7 +1159,7 @@ cargo test
 
 ## 📄 许可证
 
-本项目采用 Apache License 2.0 许可证 - 详见 [LICENSE](LICENSE) 文件
+保留上游 Apache License 2.0 及多账号附加条款，详见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。多账号任务必须保持隔离，禁止跨账号分片传输同一个文件。桌面端使用 [Slint](https://www.slint.dev/legal/royalty-free/)，发布时须保留相应归属说明。
 
 ---
 

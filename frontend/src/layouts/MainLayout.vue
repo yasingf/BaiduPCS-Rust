@@ -7,7 +7,7 @@
           <FolderOpened />
         </el-icon>
         <transition name="fade">
-          <span v-if="!isCollapse" class="logo-text">网盘客户端</span>
+          <span v-if="!isCollapse" class="logo-text">{{ APP_NAME }}</span>
         </transition>
       </div>
 
@@ -104,7 +104,7 @@
           <el-icon :size="32" color="#409eff">
             <FolderOpened />
           </el-icon>
-          <span>网盘客户端</span>
+          <span>{{ APP_NAME }}</span>
         </div>
 
         <el-menu
@@ -267,6 +267,7 @@
 </template>
 
 <script setup lang="ts">
+import { APP_NAME } from '@/brand'
 import { ref, computed, watch, markRaw, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
@@ -363,7 +364,7 @@ const pageTitle = computed(() => {
     '/shares': '分享管理',
     '/settings': '系统设置',
   }
-  return titles[route.path] || '百度网盘'
+  return titles[route.path] || APP_NAME
 })
 
 // 切换侧边栏折叠状态

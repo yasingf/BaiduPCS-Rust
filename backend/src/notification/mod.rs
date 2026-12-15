@@ -33,8 +33,8 @@ use tracing::{debug, warn};
 
 use crate::server::events::{BackupEvent, DownloadEvent, FolderEvent, TaskEvent, TransferEvent};
 
-/// 通知标题统一前缀
-pub const TITLE_PREFIX: &str = "BaiduPCS-Rust";
+/// CirroPort 通知标题统一前缀
+pub const TITLE_PREFIX: &str = crate::PRODUCT_NAME;
 
 /// 同一任务同一类通知的去重窗口（终态事件在个别路径上可能重复发布）
 const DEDUP_WINDOW: Duration = Duration::from_secs(600);
@@ -231,7 +231,7 @@ static NOTIFIER: LazyLock<Notifier> = LazyLock::new(|| Notifier {
     active: AtomicBool::new(false),
     client: reqwest::Client::builder()
         .connect_timeout(Duration::from_secs(10))
-        .user_agent(concat!("BaiduPCS-Rust/", env!("CARGO_PKG_VERSION")))
+        .user_agent(format!("{}/{}", crate::PRODUCT_NAME, env!("CARGO_PKG_VERSION")))
         .build()
         .unwrap_or_default(),
     inspector: RwLock::new(None),
@@ -797,9 +797,9 @@ mod tests {
     #[test]
     fn test_notification_title() {
         let n = Notification::new(NotificationKind::TransferFailed, Some("电影".into()), "x");
-        assert_eq!(n.title, "[BaiduPCS-Rust] 转存失败：电影");
+        assert_eq!(n.title, "[CirroPort] 转存失败：电影");
         let n = Notification::new(NotificationKind::Test, None, "x");
-        assert_eq!(n.title, "[BaiduPCS-Rust] 测试通知");
+        assert_eq!(n.title, "[CirroPort] 测试通知");
         assert_eq!(NotificationKind::ShareSyncLinkInvalid.level(), "warning");
     }
 

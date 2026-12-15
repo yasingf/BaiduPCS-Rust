@@ -38,7 +38,7 @@ BACKEND_PGID_FILE="$PID_DIR/backend.pgid"
 FRONTEND_PGID_FILE="$PID_DIR/frontend.pgid"
 FRONTEND_PORT_FILE="$PID_DIR/frontend.port"
 
-BACKEND_BIN_NAME="baidu-netdisk-rust"
+BACKEND_BIN_NAME="cirroport-server"
 BACKEND_PROFILE="${BACKEND_PROFILE:-debug}"  # debug | release
 BACKEND_BIN="$BACKEND_DIR/target/debug/$BACKEND_BIN_NAME"
 BACKEND_CARGO_ARGS="build"
@@ -490,7 +490,7 @@ install_systemd() {
     log "写入 $SYSTEMD_DIR/$SYSTEMD_BACKEND_UNIT"
     cat > "$SYSTEMD_DIR/$SYSTEMD_BACKEND_UNIT" <<UNIT
 [Unit]
-Description=BaiduPCS-Rust Backend
+Description=CirroPort Backend
 After=network-online.target
 Wants=network-online.target
 
@@ -516,7 +516,7 @@ UNIT
     log "写入 $SYSTEMD_DIR/$SYSTEMD_FRONTEND_UNIT"
     cat > "$SYSTEMD_DIR/$SYSTEMD_FRONTEND_UNIT" <<UNIT
 [Unit]
-Description=BaiduPCS-Rust Frontend (vite)
+Description=CirroPort Frontend (vite)
 After=network-online.target $SYSTEMD_BACKEND_UNIT
 Wants=network-online.target
 PartOf=$SYSTEMD_BACKEND_UNIT

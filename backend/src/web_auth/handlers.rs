@@ -1039,7 +1039,8 @@ pub async fn set_password(
 /// 生成新的 TOTP 密钥和 QR 码
 pub async fn totp_setup(State(_state): State<Arc<WebAuthState>>) -> impl IntoResponse {
     let secret = TOTPManager::generate_secret();
-    let issuer = "BaiduPCS-Rust";
+    // CirroPort only updates the label for newly enrolled authenticators.
+    let issuer = super::DEFAULT_ISSUER;
     let account = "admin";
 
     let qr_code = match TOTPManager::generate_qr_code(&secret, issuer, account) {

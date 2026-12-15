@@ -4,7 +4,7 @@
 
 set -e
 
-echo "🚀 开始部署百度网盘 Rust 客户端..."
+echo "🚀 开始部署CirroPort Web 版..."
 
 # 颜色定义
 RED='\033[0;31m'

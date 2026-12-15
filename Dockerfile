@@ -28,19 +28,20 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # 复制后端依赖文件
+COPY LICENSE /LICENSE
 COPY backend/Cargo.toml backend/Cargo.lock ./
 
 # 创建一个虚拟的 main.rs 来缓存依赖
 RUN mkdir src && \
     echo "fn main() {}" > src/main.rs && \
-    cargo build --release && \
+    cargo build --release --locked && \
     rm -rf src
 
 # 复制后端源代码
 COPY backend/ ./
 
 # 构建后端（使用缓存的依赖）
-RUN cargo build --release
+RUN touch src/main.rs && cargo build --release --locked
 
 # Stage 3: 运行时镜像
 FROM debian:bookworm-slim
@@ -55,8 +56,11 @@ RUN apt-get update && apt-get install -y \
     tzdata \
     && rm -rf /var/lib/apt/lists/*
 
+# CirroPort Web server and upstream notices
+COPY LICENSE NOTICE /app/
+
 # 复制后端可执行文件
-COPY --from=backend-builder /app/target/release/baidu-netdisk-rust /app/baidu-netdisk-rust
+COPY --from=backend-builder /app/target/release/cirroport-server /app/cirroport-server
 
 # 复制前端构建产物
 COPY --from=frontend-builder /app/frontend/dist /app/frontend/dist
@@ -81,5 +85,5 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
     CMD curl -f http://localhost:18888/health || exit 1
 
 # 启动应用
-CMD ["/app/baidu-netdisk-rust"]
+CMD ["/app/cirroport-server"]
 

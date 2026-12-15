@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/brand'
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
@@ -118,7 +119,7 @@ router.beforeEach(async (to, _from, next) => {
 
   // 设置页面标题
   if (to.meta.title) {
-    document.title = `${to.meta.title} - 百度网盘 Rust 客户端`
+    document.title = `${to.meta.title} - ${APP_NAME}`
   }
 
   // ========== 第一层：Web 认证检查 ==========

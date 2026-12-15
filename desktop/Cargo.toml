@@ -1,0 +1,19 @@
+[package]
+name = "cirroport"
+description = "CirroPort desktop client"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+i-slint-backend-testing = "=1.19.1"
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+[dependencies]
+cirroport-core.workspace = true
+cirroport-baidu.workspace = true
+tokio.workspace = true
+slint = { version = "=1.19.1", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2"] }

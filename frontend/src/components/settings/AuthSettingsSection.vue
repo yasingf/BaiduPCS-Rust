@@ -233,6 +233,7 @@
   </el-card>
 </template>
 <script setup lang="ts">
+import { APP_NAME } from '@/brand'
 import { ref, computed, onMounted, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useIsMobile } from '@/utils/responsive'
@@ -428,7 +429,7 @@ function copyRecoveryCodes() {
 }
 
 function downloadRecoveryCodes() {
-  const text = `BaiduPCS-Rust Web 认证恢复码\n生成时间: ${new Date().toLocaleString()}\n\n${recoveryCodes.value.join('\n')}\n\n注意: 每个恢复码只能使用一次，请妥善保管！`
+  const text = `${APP_NAME} Web 认证恢复码\n生成时间: ${new Date().toLocaleString()}\n\n${recoveryCodes.value.join('\n')}\n\n注意: 每个恢复码只能使用一次，请妥善保管！`
   const blob = new Blob([text], { type: 'text/plain' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
@@ -482,7 +483,7 @@ function copyRegeneratedCodes() {
 
 function downloadRegeneratedCodes() {
   if (regeneratedCodes.value) {
-    const text = `BaiduPCS-Rust Web 认证恢复码\n生成时间: ${new Date().toLocaleString()}\n\n${regeneratedCodes.value.join('\n')}\n\n注意: 每个恢复码只能使用一次，请妥善保管！`
+    const text = `${APP_NAME} Web 认证恢复码\n生成时间: ${new Date().toLocaleString()}\n\n${regeneratedCodes.value.join('\n')}\n\n注意: 每个恢复码只能使用一次，请妥善保管！`
     const blob = new Blob([text], { type: 'text/plain' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')

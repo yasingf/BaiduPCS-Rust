@@ -16,7 +16,7 @@ pub const TOTP_DIGITS: usize = 6;
 pub const TOTP_SKEW: u8 = 1;
 
 /// 默认发行者名称
-pub const DEFAULT_ISSUER: &str = "BaiduPCS-Rust";
+pub const DEFAULT_ISSUER: &str = crate::PRODUCT_NAME;
 
 /// TOTP 管理器
 pub struct TOTPManager;
@@ -53,7 +53,7 @@ impl TOTPManager {
     ///
     /// # Arguments
     /// * `secret` - Base32 编码的密钥
-    /// * `issuer` - 发行者名称（如 "BaiduPCS-Rust"）
+    /// * `issuer` - 发行者名称（如 "CirroPort"）
     /// * `account` - 账户名称（如 "admin"）
     ///
     /// # Returns

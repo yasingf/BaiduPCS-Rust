@@ -4,7 +4,7 @@
 
 set -e
 
-echo "🚀 开始构建百度网盘 Rust 客户端..."
+echo "🚀 开始构建CirroPort Web 版..."
 
 # 颜色定义
 RED='\033[0;31m'
@@ -32,7 +32,7 @@ fi
 
 # 清理旧的构建
 echo -e "${YELLOW}📦 清理旧的构建产物...${NC}"
-rm -rf backend/target/release/baidu-netdisk-rust
+rm -rf backend/target/release/cirroport-server
 rm -rf frontend/dist
 
 # 构建 Docker 镜像

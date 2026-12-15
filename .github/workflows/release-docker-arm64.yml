@@ -31,16 +31,16 @@ jobs:
           context: .
           file: ./Dockerfile
           push: false
-          tags: baidupcs-rust:${{ github.ref_name }}-arm64
+          tags: cirroport-server:${{ github.ref_name }}-arm64
           platforms: linux/arm64
-          outputs: type=docker,dest=/tmp/BaiduPCS-Rust-${{ github.ref_name }}-arm64.tar
+          outputs: type=docker,dest=/tmp/CirroPort-Web-${{ github.ref_name }}-arm64.tar
 
       - name: Compress Docker image (arm64)
         run: |
           cd /tmp
-          gzip BaiduPCS-Rust-${{ github.ref_name }}-arm64.tar
-          mv BaiduPCS-Rust-${{ github.ref_name }}-arm64.tar.gz BaiduPCS-Rust-${{ github.ref_name }}-arm64-docker.tar.gz
-          echo "DOCKER_IMAGE_PATH_ARM64=/tmp/BaiduPCS-Rust-${{ github.ref_name }}-arm64-docker.tar.gz" >> $GITHUB_ENV
+          gzip CirroPort-Web-${{ github.ref_name }}-arm64.tar
+          mv CirroPort-Web-${{ github.ref_name }}-arm64.tar.gz CirroPort-Web-${{ github.ref_name }}-arm64-docker.tar.gz
+          echo "DOCKER_IMAGE_PATH_ARM64=/tmp/CirroPort-Web-${{ github.ref_name }}-arm64-docker.tar.gz" >> $GITHUB_ENV
 
       - name: Upload Docker image to GitHub Release
         uses: softprops/action-gh-release@v2

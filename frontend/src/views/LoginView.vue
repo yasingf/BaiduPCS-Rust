@@ -51,9 +51,9 @@
             <FolderOpened />
           </el-icon>
         </div>
-        <h1>{{ isAddAccountMode ? '添加百度账号' : '百度网盘 Rust 客户端' }}</h1>
+        <h1>{{ isAddAccountMode ? '添加百度账号' : APP_NAME }}</h1>
         <p class="subtitle">
-          {{ isAddAccountMode ? '当前账号将保持登录，登录新账号后自动切换' : 'Baidu Netdisk Rust Client' }}
+          {{ isAddAccountMode ? '当前账号将保持登录，登录新账号后自动切换' : '第三方网盘客户端' }}
         </p>
       </div>
 
@@ -247,6 +247,7 @@
 </template>
 
 <script setup lang="ts">
+import { APP_NAME } from '@/brand'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'

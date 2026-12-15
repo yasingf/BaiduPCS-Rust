@@ -132,9 +132,9 @@ cd ..
 echo ""
 echo -e "${BLUE}=== Docker 构建测试 ===${NC}"
 echo -e "${YELLOW}🐳 测试 Docker 镜像构建...${NC}"
-if docker build -t baidu-netdisk-rust:test . > /dev/null 2>&1; then
+if docker build -t cirroport-server:test . > /dev/null 2>&1; then
     echo -e "${GREEN}✅ Docker 镜像构建成功${NC}"
-    docker rmi baidu-netdisk-rust:test > /dev/null 2>&1 || true
+    docker rmi cirroport-server:test > /dev/null 2>&1 || true
     passed_tests=$((passed_tests + 1))
 else
     echo -e "${RED}❌ Docker 镜像构建失败${NC}"

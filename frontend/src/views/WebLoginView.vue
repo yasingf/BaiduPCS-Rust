@@ -8,7 +8,7 @@
             <Lock />
           </el-icon>
         </div>
-        <h1>Web 访问认证</h1>
+        <h1>{{ APP_NAME }} Web 访问认证</h1>
         <p class="subtitle">{{ stepSubtitle }}</p>
       </div>
 
@@ -204,6 +204,7 @@
 </template>
 
 <script setup lang="ts">
+import { APP_NAME } from '@/brand'
 import { ref, computed, onMounted, watch, nextTick, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'

@@ -77,7 +77,7 @@ test_memory_usage() {
     echo -e "${BLUE}=== 内存占用测试 ===${NC}"
     
     if command -v docker &> /dev/null; then
-        container_name="baidu-netdisk-rust"
+        container_name="cirroport-server"
         if docker ps | grep -q "$container_name"; then
             echo "容器内存使用:"
             docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}" $container_name
@@ -95,7 +95,7 @@ test_image_size() {
     echo -e "${BLUE}=== Docker 镜像大小 ===${NC}"
     
     if command -v docker &> /dev/null; then
-        docker images baidu-netdisk-rust:latest --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"
+        docker images cirroport-server:latest --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"
     else
         echo -e "${YELLOW}Docker 未安装，跳过镜像大小测试${NC}"
     fi

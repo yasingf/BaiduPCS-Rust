@@ -1002,7 +1002,7 @@
                   <div class="about-content">
                     <div class="about-item">
                       <span class="label">项目名称:</span>
-                      <span class="value">百度网盘 Rust 客户端</span>
+                      <span class="value">{{ APP_NAME }}</span>
                     </div>
                     <div class="about-item">
                       <span class="label">版本:</span>
@@ -1018,10 +1018,10 @@
                     </div>
                     <div class="about-item">
                       <span class="label">许可证:</span>
-                      <span class="value">MIT License</span>
+                      <span class="value">Apache 2.0（含多账号附加条款）</span>
                     </div>
                     <div class="about-item">
-                      <span class="label">项目仓库:</span>
+                      <span class="label">上游项目:</span>
                       <a
                           class="value repo-link"
                           href="https://github.com/komorebiCarry/BaiduPCS-Rust"
@@ -1114,6 +1114,7 @@
 </template>
 
 <script setup lang="ts">
+import { APP_NAME } from '@/brand'
 import { ref, reactive, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'

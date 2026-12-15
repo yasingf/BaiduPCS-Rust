@@ -1,4 +1,6 @@
-# 贡献指南
+# CirroPort 贡献指南
+
+桌面工作区的构建和测试方法见[桌面端开发指南](docs/desktop.md)。下方仓库地址使用当前 Git 远端路径。
 
 感谢你对本项目的关注！我们欢迎各种形式的贡献。
 
@@ -28,7 +30,7 @@
 
 ### 报告 Bug
 
-如果你发现了 Bug，请在 [GitHub Issues](https://github.com/komorebiCarry/BaiduPCS-Rust/issues) 创建一个 Issue 并包含：
+如果你发现了 Bug，请在 [GitHub Issues](https://github.com/yasingf/BaiduPCS-Rust/issues) 创建一个 Issue 并包含：
 
 1. **清晰的标题** - 简要描述问题
 2. **复现步骤** - 详细说明如何触发 Bug
@@ -39,7 +41,7 @@
 
 ### 建议新功能
 
-如果你有新功能的想法，请在 [GitHub Issues](https://github.com/komorebiCarry/BaiduPCS-Rust/issues) 创建一个 Issue 并包含：
+如果你有新功能的想法，请在 [GitHub Issues](https://github.com/yasingf/BaiduPCS-Rust/issues) 创建一个 Issue 并包含：
 
 1. **功能描述** - 清晰描述你想要的功能
 2. **使用场景** - 为什么需要这个功能
@@ -50,21 +52,21 @@
 
 1. **Fork 仓库**
    ```bash
-   # 在 GitHub 上访问 https://github.com/komorebiCarry/BaiduPCS-Rust
+   # 在 GitHub 上访问 https://github.com/yasingf/BaiduPCS-Rust
    # 点击右上角的 Fork 按钮，将仓库 Fork 到你的账户
    ```
 
 2. **克隆你的 Fork 到本地**
    ```bash
    # 将 YOUR_USERNAME 替换为你的 GitHub 用户名
-   git clone https://github.com/YOUR_USERNAME/BaiduPCS-Rust.git
-   cd BaiduPCS-Rust
+   git clone https://github.com/YOUR_USERNAME/BaiduPCS-Rust.git CirroPort
+   cd CirroPort
    ```
 
 3. **添加上游仓库**
    ```bash
    # 添加上游仓库，用于同步最新代码
-   git remote add upstream https://github.com/komorebiCarry/BaiduPCS-Rust.git
+   git remote add upstream https://github.com/yasingf/BaiduPCS-Rust.git
    
    # 验证远程仓库配置
    git remote -v
@@ -94,8 +96,8 @@
    ```
 
 8. **创建 Pull Request**
-   - 访问 [GitHub](https://github.com/komorebiCarry/BaiduPCS-Rust/compare) 创建 PR
-   - 确保 PR 指向 `komorebiCarry/BaiduPCS-Rust:main` 分支
+   - 访问 [GitHub](https://github.com/yasingf/BaiduPCS-Rust/compare) 创建 PR
+   - 确保 PR 指向 `yasingf/BaiduPCS-Rust:main` 分支
    - 填写 PR 模板，详细描述你的更改
    - 等待代码审查（Review）
 

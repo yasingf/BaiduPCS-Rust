@@ -5,7 +5,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile.dev
-    container_name: baidu-netdisk-backend-dev
+    container_name: cirroport-backend-dev
     ports:
       - "18888:18888"
     volumes:
@@ -25,13 +25,13 @@ services:
       - RUST_BACKTRACE=1
     command: cargo watch -x run
     networks:
-      - baidu-network-dev
+      - cirroport-network-dev
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile.dev
-    container_name: baidu-netdisk-frontend-dev
+    container_name: cirroport-frontend-dev
     ports:
       - "5173:5173"
     volumes:
@@ -41,10 +41,10 @@ services:
       - NODE_ENV=development
     command: npm run dev -- --host 0.0.0.0
     networks:
-      - baidu-network-dev
+      - cirroport-network-dev
 
 networks:
-  baidu-network-dev:
+  cirroport-network-dev:
     driver: bridge
 
 volumes:

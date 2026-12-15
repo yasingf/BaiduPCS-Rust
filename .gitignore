@@ -1,5 +1,7 @@
 # Rust
+/target/
 /backend/target/
+/decrypt-cli/target/
 **/*.rs.bk
 *.pdb
 .pids/

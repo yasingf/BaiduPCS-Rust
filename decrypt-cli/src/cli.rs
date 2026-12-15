@@ -9,14 +9,14 @@ use crate::types::DecryptError;
 
 /// decrypt-cli - 独立的命令行解密工具
 ///
-/// 用于解密 BaiduPCS-Rust 加密的文件，支持批量解密和单文件解密两种模式。
+/// 用于解密 CirroPort 和 BaiduPCS-Rust 加密的文件，支持批量解密和单文件解密两种模式。
 #[derive(Parser, Debug)]
 #[command(name = "decrypt-cli")]
 #[command(author = "BaiduPCS-Rust Team")]
 #[command(version)]
-#[command(about = "独立的命令行解密工具，用于解密 BaiduPCS-Rust 加密的文件")]
+#[command(about = "独立的命令行解密工具，用于解密 CirroPort 和 BaiduPCS-Rust 加密的文件")]
 #[command(long_about = r#"
-decrypt-cli 是一个独立的命令行工具，用于解密通过 BaiduPCS-Rust 客户端加密并上传到网盘的文件。
+decrypt-cli 是一个独立的命令行工具，用于解密通过 CirroPort 或 BaiduPCS-Rust 客户端加密并上传到网盘的文件。
 
 支持两种解密模式：
   1. 批量解密模式：使用 --in-dir 和 --out-dir 参数，配合 --map 映射文件

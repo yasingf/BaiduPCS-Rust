@@ -1,5 +1,7 @@
-// Baidu Netdisk Rust Library
-// 百度网盘 Rust 客户端核心库
+//! CirroPort server library, derived from BaiduPCS-Rust.
+
+/// Display name shared by the Web server, notifications and new TOTP enrollments.
+pub const PRODUCT_NAME: &str = "CirroPort";
 
 // 认证模块
 pub mod auth;

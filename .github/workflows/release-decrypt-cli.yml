@@ -160,7 +160,7 @@ jobs:
           body: |
             ## Decrypt CLI Release
             
-            独立的命令行解密工具，用于解密 BaiduPCS-Rust 加密的文件。
+            独立的命令行解密工具，用于解密 CirroPort 和 BaiduPCS-Rust 加密的文件。
             
             ### 下载说明
             

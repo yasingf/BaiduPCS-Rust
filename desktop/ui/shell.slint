@@ -1,0 +1,42 @@
+import { AboutSlint } from "std-widgets.slint";
+
+// Use strings for 64-bit IDs and sizes. Slint's int is signed 32-bit.
+export struct FileRow {
+    id: string,
+    name: string,
+    is-folder: bool,
+    locator: string,
+    bytes: string,
+}
+
+// Development host only. Keep the bindings when the approved layout arrives.
+export component Shell inherits Window {
+    title: "CirroPort";
+    preferred-width: 480px;
+    preferred-height: 280px;
+
+    in property <string> provider-name;
+    in property <bool> connected;
+    in property <bool> busy;
+    in property <bool> can-load-more;
+    in property <string> error-message;
+    in property <[FileRow]> files;
+    callback open-root();
+    callback open-folder(string);
+    callback load-more();
+
+    VerticalLayout {
+        padding: 24px;
+        spacing: 12px;
+        Text {
+            text: root.title;
+            horizontal-alignment: center;
+            font-size: 24px;
+        }
+        Text {
+            text: root.provider-name + " · " + (root.connected ? "已连接" : "未连接");
+            horizontal-alignment: center;
+        }
+        AboutSlint { }
+    }
+}

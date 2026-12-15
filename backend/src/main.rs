@@ -1,9 +1,11 @@
+//! CirroPort Web server, adapted from BaiduPCS-Rust.
+
 use axum::{
     middleware,
     routing::{delete, get, post, put},
     Json, Router,
 };
-use baidu_netdisk_rust::{
+use cirroport_server::{
     common::proxy_fallback::ProxyHotUpdater,
     config::LogConfig,
     logging,
@@ -91,7 +93,7 @@ fn detect_frontend_dir() -> PathBuf {
 /// 尝试从配置文件加载，失败时返回默认配置
 async fn load_log_config() -> LogConfig {
     // 尝试读取配置文件中的日志配置
-    let config_path = baidu_netdisk_rust::config::APP_CONFIG_PATH;
+    let config_path = cirroport_server::config::APP_CONFIG_PATH;
     if let Ok(content) = tokio::fs::read_to_string(config_path).await {
         if let Ok(config) = toml::from_str::<toml::Value>(&content) {
             if let Some(log_table) = config.get("log") {
@@ -177,10 +179,10 @@ async fn ensure_download_dir_accessible(download_dir: &std::path::Path) {
 /// 从配置和凭证文件加载认证状态，并根据认证模式启动清理任务。
 /// `app_config` 与 AppState 共享，认证开关变更时写回它再落盘。
 async fn init_web_auth_state(
-    config: &baidu_netdisk_rust::config::WebAuthConfig,
-    app_config: Arc<tokio::sync::RwLock<baidu_netdisk_rust::config::AppConfig>>,
+    config: &cirroport_server::config::WebAuthConfig,
+    app_config: Arc<tokio::sync::RwLock<cirroport_server::config::AppConfig>>,
 ) -> anyhow::Result<Arc<WebAuthState>> {
-    use baidu_netdisk_rust::web_auth::{create_auth_store, DEFAULT_AUTH_STORE_PATH};
+    use cirroport_server::web_auth::{create_auth_store, DEFAULT_AUTH_STORE_PATH};
 
     // 创建凭证存储并加载
     // 凭证文件存在却读不出来时拒绝启动：用空凭证继续会让密码 / 2FA 失效，
@@ -215,7 +217,7 @@ async fn init_web_auth_state(
         None, // JWT 密钥自动生成
         auth_store,
     )
-    .with_app_config(app_config, baidu_netdisk_rust::config::APP_CONFIG_PATH);
+    .with_app_config(app_config, cirroport_server::config::APP_CONFIG_PATH);
 
     let state = Arc::new(state);
 
@@ -264,7 +266,8 @@ async fn main() -> anyhow::Result<()> {
     let _log_guard = logging::init_logging(&log_config);
 
     info!(
-        "Baidu Netdisk Rust v{} 启动中...",
+        "{} v{} 启动中...",
+        cirroport_server::PRODUCT_NAME,
         env!("CARGO_PKG_VERSION")
     );
 
@@ -289,7 +292,7 @@ async fn main() -> anyhow::Result<()> {
     {
         let cfg = app_state.config.read().await;
         let proxy = &cfg.network.proxy;
-        if proxy.proxy_type != baidu_netdisk_rust::common::ProxyType::None {
+        if proxy.proxy_type != cirroport_server::common::ProxyType::None {
             let proxy_clone = proxy.clone();
             let allow_fallback = proxy.allow_fallback;
             drop(cfg);
@@ -300,12 +303,12 @@ async fn main() -> anyhow::Result<()> {
                 .set_user_proxy_config(Some(proxy_clone.clone()))
                 .await;
 
-            match baidu_netdisk_rust::common::probe_proxy(&proxy_clone).await {
+            match cirroport_server::common::probe_proxy(&proxy_clone).await {
                 Ok(()) => {
                     info!("✓ 启动代理探测成功");
                     app_state
                         .fallback_mgr
-                        .set_runtime_status(baidu_netdisk_rust::common::ProxyRuntimeStatus::Normal)
+                        .set_runtime_status(cirroport_server::common::ProxyRuntimeStatus::Normal)
                         .await;
                 }
                 Err(e) => {
@@ -316,7 +319,7 @@ async fn main() -> anyhow::Result<()> {
                         app_state
                             .fallback_mgr
                             .set_runtime_status(
-                                baidu_netdisk_rust::common::ProxyRuntimeStatus::FallenBackToDirect,
+                                cirroport_server::common::ProxyRuntimeStatus::FallenBackToDirect,
                             )
                             .await;
                     }
@@ -790,7 +793,7 @@ async fn main() -> anyhow::Result<()> {
     async fn health_check() -> Json<HealthResponse> {
         Json(HealthResponse {
             status: "ok".to_string(),
-            service: "baidu-netdisk-rust".to_string(),
+            service: env!("CARGO_PKG_NAME").to_string(),
         })
     }
 

@@ -7,10 +7,11 @@ on:
   workflow_dispatch:  # 允许手动触发
 
 env:
-  DOCKER_IMAGE: komorebicarry/baidupcs-rust
+  DOCKER_IMAGE: ${{ vars.CIRROPORT_DOCKER_IMAGE }}
 
 jobs:
   build-and-push:
+    if: vars.CIRROPORT_DOCKER_IMAGE != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
